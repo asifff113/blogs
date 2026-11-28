@@ -57,11 +57,7 @@ The local database lives in `.data/` (git-ignored). Delete that folder and run `
    - `SESSION_SECRET`: a long random string
    - `ADMIN_EMAIL` and `ADMIN_PASSWORD`: the first admin account
    - `NEXT_PUBLIC_SITE_URL`: the public URL, for example `https://example.com`
-5. Deploy. The build runs database migrations automatically.
-6. Seed the first admin and starter content once from your computer:
-   ```bash
-   DATABASE_URL="postgres://..." ADMIN_EMAIL=... ADMIN_PASSWORD=... npm run db:seed
-   ```
+5. Deploy. The build runs database migrations and, on the first deploy, creates the admin account and starter content (existing data is never overwritten).
 
 Any Node.js host with PostgreSQL works too: set the same variables, then run `npm run build` and `npm start`.
 
@@ -70,7 +66,7 @@ Any Node.js host with PostgreSQL works too: set the same variables, then run `np
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Start the development server |
-| `npm run build` | Run migrations, then build for production |
+| `npm run build` | Run migrations, seed empty tables, then build for production |
 | `npm start` | Start the production server |
 | `npm run setup` | Migrate and seed the database |
 | `npm run db:generate` | Create a migration after changing `src/db/schema.ts` |
