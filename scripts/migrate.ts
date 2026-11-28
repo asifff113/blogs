@@ -10,7 +10,8 @@ async function main() {
     const postgres = (await import("postgres")).default;
     const { drizzle } = await import("drizzle-orm/postgres-js");
     const { migrate } = await import("drizzle-orm/postgres-js/migrator");
-    const client = postgres(url, { max: 1, prepare: false });
+    // Prefer a direct (non-pooled) connection for migrations when the host provides one, e.g. Neon.
+    const client = postgres(process.env.DATABASE_URL_UNPOOLED || url, { max: 1, prepare: false });
     await migrate(drizzle(client), { migrationsFolder });
     await client.end();
     console.log("✓ Migrated Postgres database");
